@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مواقيت الصلاة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --acc:#C9A84C;--acc2:#F5DC80;--acc3:#7A6020;
+  --txt:#D4B86A;--txt2:#6A5828;--txt3:#F0D888;
+  --card:rgba(14,12,5,.92);--cbr:rgba(201,168,76,.18);--cbr2:rgba(201,168,76,.5);
+  --glow:rgba(201,168,76,.35);
+  --rad:16px;--rads:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000;color:var(--txt);font-family:'Cairo',sans-serif;min-height:100vh;overflow-x:hidden;transition:background .5s}
+#bgBase{position:fixed;inset:0;z-index:0;transition:background .6s}
+#bgGrad{position:fixed;inset:0;z-index:1;pointer-events:none;transition:background .6s}
+#bgImg{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;opacity:0;pointer-events:none;transition:opacity .7s}
+#bgImg.on{opacity:1}
+#stars{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s;
+  background-image:radial-gradient(1.2px 1.2px at 8% 5%,rgba(255,245,180,.8)0%,transparent 100%),
+  radial-gradient(1px 1px at 18% 18%,rgba(255,245,180,.6)0%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 30% 3%,rgba(255,245,180,.7)0%,transparent 100%),
+  radial-gradient(1px 1px at 45% 12%,rgba(255,245,180,.5)0%,transparent 100%),
+  radial-gradient(1.2px 1.2px at 62% 8%,rgba(255,245,180,.6)0%,transparent 100%),
+  radial-gradient(1px 1px at 78% 20%,rgba(255,245,180,.5)0%,transparent 100%),
+  radial-gradient(1px 1px at 10% 45%,rgba(255,245,180,.4)0%,transparent 100%),
+  radial-gradient(1px 1px at 55% 38%,rgba(255,245,180,.3)0%,transparent 100%),
+  radial-gradient(1px 1px at 82% 55%,rgba(255,245,180,.35)0%,transparent 100%),
+  radial-gradient(1px 1px at 25% 68%,rgba(255,245,180,.25)0%,transparent 100%),
+  radial-gradient(1px 1px at 40% 82%,rgba(255,245,180,.2)0%,transparent 100%);
+  animation:twinkle 6s ease-in-out infinite alternate}
+#stars.on{opacity:1}
+@keyframes twinkle{from{opacity:.4}to{opacity:1}}
+.sb{display:none}
+.app{position:relative;z-index:5;max-width:500px;margin:0 auto;padding:0 0 100px;display:flex;flex-direction:column}
+body.fs .app{max-width:100%;padding:0 0 80px}
+body.fs .sb{display:none}
+/* HEADER */
+.header{padding:12px 24px 14px;text-align:center;position:relative;border-bottom:1px solid var(--cbr)}
+.moon-wrap{width:150px;height:175px;margin:0 auto 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
+
+.moon-phase-name{font-size:12px;color:rgba(220,225,235,.85);letter-spacing:1px;font-family:'Amiri',serif;text-align:center}
+.moon-age{font-size:10px;color:rgba(160,165,175,.7);text-align:center}
+.hijri{font-family:'Amiri',serif;font-size:18px;font-weight:700;color:var(--txt3);text-shadow:0 0 20px var(--glow);line-height:1.7;margin-top:2px}
+.gregorian{font-size:12px;color:var(--txt2);margin-top:1px}
+/* SEP */
+.sep{display:flex;align-items:center;gap:8px;padding:4px 22px;opacity:.38}
+.sep::before,.sep::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--acc),transparent)}
+.sep span{color:var(--acc);font-size:9px}
+.sttl{display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;color:var(--acc);letter-spacing:2px;margin:5px 17px 3px}
+.sttl::before,.sttl::after{content:'◆';font-size:6px;opacity:.5}
+/* CLOCK */
+.ck{margin:7px 17px;background:var(--card);border:1px solid var(--cbr);border-radius:var(--rad);padding:16px 14px 12px;text-align:center;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.ck::before{content:'';position:absolute;top:-1px;left:10%;right:10%;height:1px;background:linear-gradient(to right,transparent,var(--acc2),transparent)}
+.cc{position:absolute;font-size:9px;color:var(--acc3)}
+.cc.tl{top:7px;right:11px}.cc.tr{top:7px;left:11px}
+.cdig{font-family:'Cairo',sans-serif;font-size:78px;font-weight:900;line-height:1;color:var(--acc2);letter-spacing:2px;text-shadow:0 0 20px var(--glow)}
+.csec{font-size:28px;font-weight:700;color:var(--acc);vertical-align:super;margin-right:3px}
+.clbl{font-size:10px;color:var(--txt2);letter-spacing:3px;margin-top:3px}
+/* NEXT */
+.nc{margin:7px 17px;background:var(--card);border:1px solid var(--cbr2);border-radius:var(--rad);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+.nc::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 0% 50%,rgba(201,168,76,.06)0%,transparent 55%)}
+.ni{position:relative}
+.nlbl{font-size:10px;color:var(--txt2);letter-spacing:2px;margin-bottom:1px}
+.nname{font-family:'Amiri',serif;font-size:48px;font-weight:700;line-height:1;color:var(--txt3);text-shadow:0 0 22px var(--glow)}
+.ncd{font-family:'Cairo',sans-serif;font-size:24px;font-weight:700;color:var(--acc);letter-spacing:2px;direction:ltr;margin-top:3px}
+.nsub{font-size:10px;color:var(--txt2);margin-top:2px}
+.mqsvg{width:125px;flex-shrink:0;filter:drop-shadow(0 0 12px var(--glow))}
+/* GRID */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 17px}
+.pi{background:var(--card);border:1px solid var(--cbr);border-radius:var(--rads);padding:11px 12px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;cursor:pointer}
+.pi.act{border-color:var(--cbr2);box-shadow:0 0 16px var(--glow)}
+.pi.act::before{content:'';position:absolute;top:-1px;left:10%;right:10%;height:1px;background:linear-gradient(to right,transparent,var(--acc),transparent)}
+.pi-right{display:flex;align-items:center;gap:6px}
+.pi-ico{width:20px;height:20px;display:flex;align-items:center;justify-content:center}
+.pi-ico svg{width:20px;height:20px;color:var(--acc)}
+.pi-nm{font-size:13px;font-weight:700;color:var(--txt)}
+.pi-tm{font-family:'Cairo',sans-serif;font-size:15px;font-weight:800;color:var(--acc);letter-spacing:1px;direction:ltr}
+.pi.act .pi-nm{color:var(--txt3)}
+.pi.act .pi-tm{color:var(--txt3);text-shadow:0 0 10px var(--glow)}
+/* PHASES */
+.phcard{margin:7px 17px;background:var(--card);border:1px solid var(--cbr);border-radius:var(--rad);padding:11px 13px 9px}
+.phtr{display:flex;justify-content:space-between;align-items:flex-end;margin-top:7px}
+.phi{display:flex;flex-direction:column;align-items:center;gap:3px}
+.phi.cur canvas{transform:scale(1.35);box-shadow:0 0 12px var(--glow);border-radius:50%}
+.phd{font-size:9px;color:var(--txt2);font-weight:600}
+.phi.cur .phd{color:var(--acc)}
+.dbdg{background:linear-gradient(135deg,var(--acc3),var(--acc));color:#000;font-size:10px;font-weight:700;padding:3px 16px;border-radius:20px;margin:9px auto 0;width:fit-content;display:block}
+/* INFO TABS */
+.itabs{display:flex;gap:5px;margin:5px 17px 3px;overflow-x:auto;scrollbar-width:none}
+.itabs::-webkit-scrollbar{display:none}
+.itab{background:var(--card);border:1px solid var(--cbr);border-radius:10px;padding:5px 13px;font-size:11px;color:var(--txt2);cursor:pointer;white-space:nowrap;font-family:'Cairo',sans-serif}
+.itab.on{border-color:var(--acc);color:var(--txt3);background:rgba(201,168,76,.07)}
+.icard{margin:0 17px;background:var(--card);border:1px solid var(--cbr);border-radius:var(--rad);padding:18px 20px;text-align:center;position:relative;overflow:hidden;min-height:96px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.icard::before,.icard::after{content:'';position:absolute;left:8%;right:8%;height:1px;background:linear-gradient(to right,transparent,var(--cbr),transparent)}
+.icard::before{top:0}.icard::after{bottom:0}
+.ic{position:absolute;width:16px;height:16px;border-color:var(--cbr);border-style:solid}
+.ic.tl{top:7px;right:8px;border-width:1px 0 0 1px}.ic.tr{top:7px;left:8px;border-width:1px 1px 0 0}
+.ic.bl{bottom:7px;right:8px;border-width:0 0 1px 1px}.ic.br{bottom:7px;left:8px;border-width:0 1px 1px 0}
+.imain{font-family:'Amiri',serif;font-size:19px;color:var(--txt3);line-height:1.9}
+.isub{font-size:11px;color:var(--txt2);margin-top:7px}
+.asma-n{font-family:'Amiri',serif;font-size:38px;font-weight:700;color:var(--txt3);text-shadow:0 0 22px var(--glow);line-height:1.2}
+.asma-m{font-size:13px;color:var(--acc);margin-top:5px}
+/* QIBLA */
+.qcard{margin:7px 17px;background:var(--card);border:1px solid var(--cbr);border-radius:var(--rad);padding:13px 15px;display:flex;align-items:center;gap:13px}
+#qC{border-radius:50%}
+.qtitle{font-size:13px;color:var(--txt3);font-weight:700;margin-bottom:3px}
+.qdeg{font-family:'Cairo',sans-serif;font-size:26px;font-weight:700;color:var(--acc);direction:ltr}
+.qsub{font-size:10px;color:var(--txt2);margin-top:2px}
+/* CAL BANNER */
+.calbnr{margin:7px 17px;background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.04));border:1px solid var(--cbr2);border-radius:var(--rad);padding:10px 15px;display:none;align-items:center;gap:12px}
+.calic{font-size:24px;flex-shrink:0}
+.calttl{font-size:13px;font-weight:700;color:var(--txt3)}
+.calsub{font-size:10px;color:var(--txt2);margin-top:2px}
+/* INFO ROW */
+.irow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:7px 17px}
+.ii{background:var(--card);border:1px solid var(--cbr);border-radius:var(--rads);padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.ii-ico{width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+.ii-ico svg{width:22px;height:22px;color:var(--acc);filter:drop-shadow(0 0 5px var(--glow))}
+.iilbl{font-size:9px;color:var(--txt2);letter-spacing:.8px}
+.iival{font-size:15px;font-weight:700;color:var(--txt3)}
+/* FOOTER */
+.fnav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:7px 17px 0}
+.fbtn{background:var(--card);border:1px solid var(--cbr);border-radius:var(--rads);padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.fbi{width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+.fbi svg{width:26px;height:26px;color:var(--acc)}
+.fbl{font-size:9px;color:var(--txt2);text-align:center}
+/* FAB */
+.fab{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:100;background:linear-gradient(135deg,var(--acc3),var(--acc));color:#000;font-size:12px;font-weight:700;border:none;border-radius:28px;padding:11px 22px;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.5),0 0 20px var(--glow);display:flex;align-items:center;gap:7px;font-family:'Cairo',sans-serif}
+/* ADHAN TOAST */
+#atst{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-130px);z-index:500;background:rgba(10,8,0,.97);border:1px solid var(--acc);border-radius:var(--rad);padding:15px 24px;text-align:center;min-width:250px;box-shadow:0 0 40px var(--glow);transition:transform .5s}
+#atst.show{transform:translateX(-50%) translateY(0)}
+.atn{font-family:'Amiri',serif;font-size:28px;color:var(--txt3)}
+.ats{font-size:11px;color:var(--txt2);margin-top:3px}
+/* PANELS */
+.ov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.8);opacity:0;pointer-events:none;transition:opacity .35s}
+.ov.open{opacity:1;pointer-events:all}
+.pan{position:fixed;bottom:0;left:50%;transform:translateX(-50%) translateY(102%);z-index:201;width:100%;max-width:500px;background:#080600;border:1px solid var(--cbr);border-bottom:none;border-radius:24px 24px 0 0;transition:transform .42s;max-height:90vh;overflow-y:auto;padding-bottom:28px}
+.pan.open{transform:translateX(-50%) translateY(0)}
+.phan{width:40px;height:4px;border-radius:2px;background:var(--cbr);margin:12px auto 0}
+.pttl{font-family:'Amiri',serif;font-size:18px;color:var(--txt3);text-align:center;padding:12px 20px 5px}
+.psep{height:1px;background:linear-gradient(to right,transparent,var(--cbr),transparent);margin:0 17px 14px}
+.clbl{font-size:10px;color:var(--acc);letter-spacing:2px;padding:0 17px 7px;opacity:.7}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 17px;border-bottom:1px solid rgba(201,168,76,.05)}
+.srl{font-size:12px;color:var(--txt2)}
+.srow select,.srow input{background:rgba(20,16,0,.9);border:1px solid var(--cbr);border-radius:8px;color:var(--acc2);font-size:12px;padding:6px 10px;font-family:'Cairo',sans-serif;outline:none;min-width:130px;text-align:right;direction:rtl}
+.tgl{width:44px;height:24px;border-radius:12px;background:var(--cbr);border:none;cursor:pointer;position:relative;transition:background .3s}
+.tgl.on{background:var(--acc3)}
+.tgl::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:var(--acc2);top:3px;right:3px;transition:right .3s}
+.tgl.on::after{right:23px}
+.abtn{margin:14px 17px 0;width:calc(100% - 34px);background:linear-gradient(135deg,var(--acc3),var(--acc));color:#000;font-size:13px;font-weight:700;border:none;border-radius:12px;padding:12px;cursor:pointer;font-family:'Cairo',sans-serif}
+.tbtn{background:var(--card);border:1px solid var(--cbr);border-radius:10px;padding:5px 10px;cursor:pointer;font-size:11px;color:var(--txt2);font-family:'Cairo',sans-serif}
+/* THEME GALLERY */
+.tgal{padding:0 13px 14px;display:flex;flex-direction:column;gap:16px}
+.tcatlbl{font-size:11px;color:var(--acc);letter-spacing:2px;padding:5px 0 7px;opacity:.75;display:flex;align-items:center;gap:8px}
+.tcatlbl::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--cbr),transparent)}
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tcard{border-radius:18px;overflow:hidden;border:2px solid transparent;cursor:pointer;position:relative;min-height:170px}
+.tcard.sel{border-color:#F5DC80;box-shadow:0 0 20px var(--glow)}
+.tcbg{position:absolute;inset:0;background-size:cover}
+.tcov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.05)0%,rgba(0,0,0,.68)100%)}
+.tccnt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:12px}
+.tcname{font-size:13px;font-weight:700;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.tcdesc{font-size:10px;color:rgba(255,255,255,.65);margin-top:2px}
+.tcpal{display:flex;gap:4px;margin-top:6px}
+.tcdot{width:11px;height:11px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
+.tcchk{position:absolute;top:8px;left:8px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#000;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;opacity:0}
+.tcard.sel .tcchk{opacity:1}
+.upz{margin:0 0 6px;border:1.5px dashed var(--cbr);border-radius:14px;padding:16px;text-align:center;cursor:pointer}
+.upz input{display:none}
+.uptxt strong{color:var(--acc);display:block;font-size:12px;margin-bottom:3px}
+.uptxt{font-size:11px;color:var(--txt2)}
+.slrow{display:flex;align-items:center;gap:12px;padding:4px 17px 12px}
+.slrow label{font-size:11px;color:var(--txt2);white-space:nowrap}
+.slrow input[type=range]{flex:1;height:3px;-webkit-appearance:none;appearance:none;border-radius:3px;outline:none;cursor:pointer;background:linear-gradient(to right,var(--acc) 88%,var(--cbr) 88%)}
+.slrow input::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--acc2);border:2px solid #000}
+
+/* ══ COLOR EDITOR ══ */
+#colorEditorPanel{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%) translateY(102%);
+  z-index:300;width:100%;max-width:500px;
+  background:#080600;border:1px solid var(--cbr);border-bottom:none;
+  border-radius:24px 24px 0 0;
+  transition:transform .42s;
+  padding-bottom:30px;
+  max-height:92vh;overflow-y:auto;
+}
+#colorEditorPanel.open{transform:translateX(-50%) translateY(0)}
+.ce-title{font-family:'Amiri',serif;font-size:17px;color:var(--txt3);text-align:center;padding:14px 18px 4px;letter-spacing:1px}
+.ce-subtitle{font-size:10px;color:var(--txt2);text-align:center;padding:0 18px 10px;letter-spacing:.5px}
+.ce-sep{height:1px;background:linear-gradient(to right,transparent,var(--cbr),transparent);margin:0 17px 12px}
+
+/* Element selector grid */
+.el-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:0 13px 12px}
+.el-btn{
+  background:var(--card);border:2px solid var(--cbr);border-radius:12px;
+  padding:10px 10px;cursor:pointer;transition:all .25s;
+  display:flex;align-items:center;gap:8px;
+  font-family:'Cairo',sans-serif;
+}
+.el-btn:hover{border-color:var(--acc);transform:scale(1.02)}
+.el-btn.active{border-color:var(--acc2);box-shadow:0 0 14px var(--glow)}
+.el-preview{width:28px;height:28px;border-radius:6px;flex-shrink:0;border:1px solid rgba(255,255,255,.15)}
+.el-name{font-size:12px;font-weight:600;color:var(--txt);flex:1}
+.el-cur{font-size:9px;color:var(--txt2);margin-top:1px}
+
+/* Palette swatches */
+.palette-label{font-size:10px;color:var(--acc);letter-spacing:1.5px;padding:0 17px 6px;opacity:.7}
+.palette-row{display:flex;gap:7px;padding:0 13px 14px;flex-wrap:wrap}
+.pal-swatch{
+  width:44px;height:44px;border-radius:10px;
+  border:3px solid transparent;cursor:pointer;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+  position:relative;flex-shrink:0;
+}
+.pal-swatch:hover{transform:scale(1.12)}
+.pal-swatch.chosen{border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.5)}
+.pal-swatch-label{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);
+  font-size:8px;color:var(--txt2);white-space:nowrap}
+
+/* HSL sliders */
+.hsl-section{padding:0 17px 10px}
+.hsl-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.hsl-lbl{font-size:10px;color:var(--txt2);width:52px;flex-shrink:0;letter-spacing:.5px}
+.hsl-slider{flex:1;height:6px;-webkit-appearance:none;appearance:none;border-radius:3px;outline:none;cursor:pointer}
+.hsl-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.5);cursor:pointer}
+.hsl-val{font-size:10px;color:var(--acc);width:28px;text-align:left;direction:ltr}
+
+/* Preview bar */
+.ce-preview-bar{margin:0 13px 12px;height:36px;border-radius:10px;border:1px solid var(--cbr);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.ce-preview-bar span{font-size:11px;font-weight:700;color:#000;text-shadow:0 1px 3px rgba(255,255,255,.3);letter-spacing:1px}
+
+.ce-apply-btn{margin:0 13px;width:calc(100% - 26px);background:linear-gradient(135deg,var(--acc3),var(--acc));color:#000;font-size:13px;font-weight:700;border:none;border-radius:12px;padding:12px;cursor:pointer;font-family:'Cairo',sans-serif;letter-spacing:.5px}
+.ce-close-btn{margin:8px 13px 0;width:calc(100% - 26px);background:rgba(201,168,76,.1);color:var(--txt2);font-size:12px;border:1px solid var(--cbr);border-radius:12px;padding:10px;cursor:pointer;font-family:'Cairo',sans-serif}
+</style>
+</head>
+<body>
+<div id="bgBase"></div><div id="bgGrad"></div><div id="bgImg"></div><div id="stars"></div>
+<div class="sb l"></div><div class="sb r"></div>
+
+
+<div class="app">
+  <div class="header">
+    <div style="padding-top:8px">
+      <div class="moon-wrap">
+        <div id="moonDisp" style="position:relative;width:130px;height:130px">
+          <!-- Moon base -->
+          <div id="moonBase" style="position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 0 22px 6px rgba(160,165,175,.35),0 0 50px 15px rgba(160,165,175,.15)">
+            <!-- Surface -->
+            <div id="moonSurf" style="position:absolute;inset:0;border-radius:50%"></div>
+            <!-- Shadow overlay -->
+            <div id="moonShad" style="position:absolute;inset:0;border-radius:50%"></div>
+          </div>
+        </div>
+        <div class="moon-phase-name" id="moonPhaseName">&#x1F315; بدر</div>
+        <div class="moon-age" id="moonAge">اليوم &#x2014; من الشهر</div>
+      </div>
+      <div class="hijri" id="hijriD">جاري التحميل...</div>
+      <div class="gregorian" id="gregD"></div>
+    </div>
+  </div>
+  <div class="sep"><span>&#x2756;</span></div>
+
+  <div class="ck">
+    <span class="cc tl">&#x2756;</span><span class="cc tr">&#x2756;</span>
+    <div class="cdig"><span id="cH">00</span>:<span id="cM">00</span><span class="csec" id="cS">00</span></div>
+    <div class="clbl">الساعة الآن</div>
+  </div>
+
+  <div class="nc">
+    <svg class="mqsvg" viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+      <path d="M74 65 Q74 34 100 28 Q126 34 126 65 Z" fill="#C9A84C" opacity=".55"/>
+      <ellipse cx="100" cy="65" rx="26" ry="5" fill="#8B6820" opacity=".5"/>
+      <line x1="100" y1="28" x2="100" y2="16" stroke="#E8C96A" stroke-width="1.5" opacity=".8"/>
+      <path d="M97 20 Q100 15 103 20 Q100 22 97 20Z" fill="#F5DC80" opacity=".9"/>
+      <rect x="46" y="42" width="13" height="58" rx="2" fill="#7A5A10" opacity=".5"/>
+      <rect x="44" y="40" width="17" height="5" rx="1" fill="#C9A84C" opacity=".5"/>
+      <path d="M50 40 Q53 30 59.5 27 Q66 30 64 40 Z" fill="#C9A84C" opacity=".6"/>
+      <rect x="141" y="42" width="13" height="58" rx="2" fill="#7A5A10" opacity=".5"/>
+      <rect x="139" y="40" width="17" height="5" rx="1" fill="#C9A84C" opacity=".5"/>
+      <path d="M136 40 Q138 30 140.5 27 Q147 30 145 40 Z" fill="#C9A84C" opacity=".6"/>
+      <rect x="42" y="98" width="116" height="7" rx="2" fill="#6A4C0A" opacity=".4"/>
+      <path d="M86 86 Q100 78 114 86 L114 98 L86 98 Z" fill="#020100" opacity=".6"/>
+    </svg>
+    <div class="ni" style="text-align:left">
+      <div class="nlbl">الصلاة القادمة</div>
+      <div class="nname" id="nNm">&#x2014;</div>
+      <div class="ncd" id="nCd">00:00:00</div>
+      <div class="nsub">باقي على الأذان</div>
+    </div>
+  </div>
+
+  <div class="calbnr" id="calBnr"><div class="calic" id="calIc">&#x1F319;</div><div><div class="calttl" id="calTt"></div><div class="calsub" id="calSb"></div></div></div>
+
+  <div class="sttl">مواقيت الصلاة</div>
+  <div class="pgrid" id="pGrid"></div>
+
+  <div class="phcard">
+    <div class="sttl" style="margin:0 0 3px">مراحل القمر</div>
+    <div class="phtr" id="phTr"></div>
+    <span class="dbdg" id="dBdg">اليوم &#x2014;</span>
+  </div>
+
+  <div class="itabs">
+    <button class="itab on" onclick="switchTab('verse',this)">&#x1F4D6; آية كريمة</button>
+    <button class="itab" onclick="switchTab('hadith',this)">&#x1F4DC; حديث</button>
+    <button class="itab" onclick="switchTab('dhikr',this)">&#x1F4FF; أذكار</button>
+    <button class="itab" onclick="switchTab('asma',this)">&#x2728; أسماء الله</button>
+  </div>
+  <div class="icard">
+    <div class="ic tl"></div><div class="ic tr"></div><div class="ic bl"></div><div class="ic br"></div>
+    <div class="imain" id="iMn"></div>
+    <div class="isub" id="iSb"></div>
+  </div>
+
+  <div class="qcard">
+    <canvas id="qC" width="100" height="100"></canvas>
+    <div>
+      <div class="qtitle">&#x1F9ED; اتجاه القبلة</div>
+      <div class="qdeg" id="qDg">&#x2014;&#xB0;</div>
+      <div class="qsub">من موقعك إلى مكة المكرمة</div>
+    </div>
+  </div>
+
+  <div class="irow">
+    <div class="ii">
+      <div class="ii-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div class="iilbl">المدينة</div><div class="iival" id="ctyV">&#x2014;</div>
+    </div>
+    <div class="ii">
+      <div class="ii-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" stroke="none" opacity=".8"/></svg></div>
+      <div class="iilbl">القبلة</div><div class="iival" id="qiblV">&#x2014;</div>
+    </div>
+    <div class="ii">
+      <div class="ii-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <div class="iilbl">التاريخ الهجري</div><div class="iival" id="hV">&#x2014;</div>
+    </div>
+  </div>
+
+  <div class="fnav">
+    <div class="fbtn" onclick="openSt()">
+      <div class="fbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+      <div class="fbl">الإعدادات</div>
+    </div>
+    <div class="fbtn" onclick="openTh()">
+      <div class="fbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div>
+      <div class="fbl">الثيم</div>
+    </div>
+    <div class="fbtn" onclick="togAd()">
+      <div class="fbi" id="adIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+      <div class="fbl">الأذان</div>
+    </div>
+    <div class="fbtn" onclick="toggleFS()">
+      <div class="fbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></div>
+      <div class="fbl">ملء الشاشة</div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- SETTINGS -->
+<div class="ov" id="stOv" onclick="closeSt()"></div>
+<div class="pan" id="stPn">
+  <div class="phan"></div>
+  <div class="pttl">&#x2699;&#xFE0F; الإعدادات</div>
+  <div class="psep"></div>
+  <div class="clbl">&#x1F4CD; الموقع</div>
+  <div class="srow"><div class="srl">&#x1F310; تحديد GPS</div><button class="tbtn" onclick="doGPS()">&#x1F4E1; تحديد الآن</button></div>
+  <div class="srow"><div class="srl">&#x1F3D9;&#xFE0F; اسم المدينة</div><input type="text" id="cIn" value="القدس"></div>
+  <div class="srow"><div class="srl">خط العرض</div><input type="number" id="latIn" step="0.01" value="31.77" style="min-width:90px"></div>
+  <div class="srow"><div class="srl">خط الطول</div><input type="number" id="lngIn" step="0.01" value="35.21" style="min-width:90px"></div>
+  <div class="clbl" style="margin-top:6px">&#x1F54C; طريقة الحساب</div>
+  <div class="srow"><div class="srl">الطريقة</div>
+    <select id="mthIn"><option value="MWL">رابطة العالم الإسلامي</option><option value="ISNA">ISNA أمريكا</option><option value="Egypt">الهيئة المصرية</option><option value="Makkah" selected>أم القرى &#x2014; مكة</option><option value="Karachi">جامعة كراتشي</option></select></div>
+  <div class="srow"><div class="srl">المذهب</div>
+    <select id="madIn"><option value="Shafi">شافعي / مالكي / حنبلي</option><option value="Hanafi">حنفي</option></select></div>
+  <div class="clbl" style="margin-top:6px">&#x1F553; التوقيت الصيفي</div>
+  <div class="srow"><div class="srl">&#x2600;&#xFE0F; التوقيت الصيفي DST</div>
+    <select id="dstIn">
+      <option value="0">لا يوجد (توقيت شتوي)</option>
+      <option value="1">+1 ساعة (توقيت صيفي)</option>
+      <option value="-1">&#x2212;1 ساعة</option>
+    </select>
+  </div>
+  <div style="padding:6px 17px 2px">
+    <div style="font-size:10px;color:var(--txt2);line-height:1.7;background:rgba(201,168,76,.06);border:1px solid var(--cbr);border-radius:10px;padding:8px 10px">
+      &#x2139;&#xFE0F; إذا كانت الأوقات تختلف ساعة واحدة عن الصحيح، فعّل التوقيت الصيفي.<br>
+      مثال: فلسطين وتركيا وأوروبا في الصيف تضيف +1 ساعة.
+    </div>
+  </div>
+  <div class="clbl" style="margin-top:6px">&#x1F514; التنبيهات</div>
+  <div class="srow"><div class="srl">&#x1F50A; تشغيل الأذان</div><button class="tgl on" id="adTg" onclick="this.classList.toggle('on')"></button></div>
+  <div class="srow"><div class="srl">&#x23F0; تنبيه مسبق</div>
+    <select id="preIn"><option value="0">لا تنبيه</option><option value="5" selected>قبل 5 دقائق</option><option value="10">قبل 10 دقائق</option><option value="15">قبل 15 دقيقة</option></select></div>
+  <button class="abtn" onclick="applySt()">&#x2713; تطبيق وحفظ</button>
+</div>
+
+<!-- THEME PANEL -->
+<div class="ov" id="thOv" onclick="closeTh()"></div>
+<div class="pan" id="thPn">
+  <div class="phan"></div>
+  <div class="pttl">&#x1F3A8; خلفية ديكور البيت</div>
+  <div class="psep"></div>
+  <div style="padding:0 13px 14px">
+    <label class="upz" for="bgUp" id="upLabel">
+      <input type="file" id="bgUp" accept="image/*" onchange="loadCust(event)">
+      <canvas id="analyzeCanvas" style="display:none"></canvas>
+      <div id="upIcon" style="font-size:36px;margin-bottom:8px">&#x1F5BC;&#xFE0F;</div>
+      <div class="uptxt">
+        <strong id="upTitle">ارفع صورة غرفتك</strong>
+        <span id="upDesc">تُحلَّل الألوان وتُطبَّق تلقائياً على كل التصميم</span>
+      </div>
+      <div id="upPreview" style="display:none;margin-top:10px;border-radius:10px;overflow:hidden;height:90px;background:#000;position:relative">
+        <img id="upImg" style="width:100%;height:100%;object-fit:cover;opacity:.85">
+        <div id="upPalette" style="position:absolute;bottom:0;left:0;right:0;height:22px;display:flex"></div>
+      </div>
+    </label>
+    <div id="analyzeStatus" style="text-align:center;font-size:11px;color:var(--acc);padding:6px 0;display:none">
+      &#x29D7; جاري تحليل الألوان...
+    </div>
+    <button id="editColorsBtn" onclick="openColorEditor()" style="display:none;width:100%;margin-top:10px;background:linear-gradient(135deg,var(--acc3),var(--acc));color:#000;font-size:13px;font-weight:700;border:none;border-radius:12px;padding:12px;cursor:pointer;font-family:'Cairo',sans-serif;letter-spacing:.5px">
+      &#x1F3A8; تحرير ألوان العناصر يدوياً
+    </button>
+    <div style="margin-top:10px;padding:12px;background:rgba(201,168,76,.06);border:1px solid var(--cbr);border-radius:12px">
+      <div style="font-size:11px;color:var(--txt2);line-height:1.8;text-align:center">
+        &#x2728; ارفع صورة جدارك أو غرفتك<br>
+        &#x1F3A8; تُستخرج الألوان تلقائياً<br>
+        &#x270F;&#xFE0F; عدّل أي لون بالضغط عليه
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COLOR EDITOR PANEL -->
+<div id="colorEditorOv" style="position:fixed;inset:0;z-index:299;background:rgba(0,0,0,.75);opacity:0;pointer-events:none;transition:opacity .35s" onclick="closeColorEditor()"></div>
+<div id="colorEditorPanel">
+  <div class="phan"></div>
+  <div class="ce-title">&#x1F3A8; تحرير ألوان العناصر</div>
+  <div class="ce-subtitle">اضغط على عنصر ثم اختر لونه من الصورة</div>
+  <div class="ce-sep"></div>
+
+  <!-- Element buttons -->
+  <div class="el-grid" id="elGrid"></div>
+
+  <!-- Palette from image -->
+  <div class="palette-label">&#x1F4F8; ألوان مستخرجة من الصورة</div>
+  <div class="palette-row" id="palRow"></div>
+
+  <!-- HSL fine-tuning -->
+  <div class="palette-label">&#x1F527; ضبط دقيق للون</div>
+  <div class="hsl-section">
+    <div class="hsl-row">
+      <div class="hsl-lbl">اللون H</div>
+      <input type="range" class="hsl-slider" id="hslH" min="0" max="360" value="40" oninput="updateHsl()">
+      <div class="hsl-val" id="hslHV">40</div>
+    </div>
+    <div class="hsl-row">
+      <div class="hsl-lbl">التشبع S</div>
+      <input type="range" class="hsl-slider" id="hslS" min="0" max="100" value="70" oninput="updateHsl()">
+      <div class="hsl-val" id="hslSV">70</div>
+    </div>
+    <div class="hsl-row">
+      <div class="hsl-lbl">السطوع L</div>
+      <input type="range" class="hsl-slider" id="hslL" min="10" max="95" value="60" oninput="updateHsl()">
+      <div class="hsl-val" id="hslLV">60</div>
+    </div>
+  </div>
+
+  <!-- Preview -->
+  <div class="palette-label">&#x1F441; معاينة</div>
+  <div class="ce-preview-bar" id="cePreviewBar">
+    <span id="cePreviewLbl">اختر لوناً</span>
+  </div>
+  <div style="height:8px"></div>
+
+  <button class="ce-apply-btn" onclick="applySelectedColor()">&#x2713; تطبيق على العنصر</button>
+  <button class="ce-close-btn" onclick="closeColorEditor()">&#x2715; إغلاق</button>
+</div>
+
+<script>
+/* ══ CONFIG ══ */
+var CFG = {city:'القدس',lat:31.77,lng:35.21,method:'Makkah',madhab:'Shafi',adhan:true,preAlert:5,theme:'classic',opacity:88,dst:0};
+var PT = {}, adhanPlayed = {}, curTab = 'verse';
+
+/* ══ DEFAULT COLORS (used before image is loaded) ══ */
+function h2r(hex){
+  var r=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return r ? parseInt(r[1],16)+','+parseInt(r[2],16)+','+parseInt(r[3],16) : '201,168,76';
+}
+
+function initDefaultTheme(){
+  var R=document.documentElement.style;
+  R.setProperty('--acc','#C9A84C');
+  R.setProperty('--acc2','#F5DC80');
+  R.setProperty('--acc3','#7A6020');
+  R.setProperty('--txt','#D4B86A');
+  R.setProperty('--txt2','#6A5828');
+  R.setProperty('--txt3','#F0D888');
+  R.setProperty('--glow','rgba(201,168,76,.35)');
+  R.setProperty('--card','rgba(14,12,5,.92)');
+  R.setProperty('--cbr','rgba(201,168,76,.18)');
+  R.setProperty('--cbr2','rgba(201,168,76,.5)');
+  R.setProperty('--rad','16px');
+  R.setProperty('--rads','12px');
+  document.getElementById('bgBase').style.background='radial-gradient(ellipse at 50% 0%,#1E1800 0%,#000 55%)';
+  document.getElementById('bgGrad').style.background='radial-gradient(ellipse at 50% 5%,rgba(201,168,76,.08)0%,transparent 55%)';
+  document.getElementById('stars').className='on';
+}
+
+
+
+function loadCust(e){
+  var f=e.target.files[0];
+  if(!f)return;
+  var status=document.getElementById('analyzeStatus');
+  status.style.display='block';
+  var r=new FileReader();
+  r.onload=function(ev){
+    var dataUrl=ev.target.result;
+    /* Show preview */
+    var img=document.getElementById('upImg');
+    img.src=dataUrl;
+    document.getElementById('upPreview').style.display='block';
+    document.getElementById('upIcon').style.display='none';
+    /* Analyze colors */
+    extractColors(dataUrl,function(palette){
+      status.style.display='none';
+      applyImageTheme(dataUrl,palette);
+    });
+  };
+  r.readAsDataURL(f);
+}
+
+/* ══ COLOR EDITOR ══ */
+var CE = {
+  active: null,        // selected element key
+  currentHex: '#C9A84C',
+  extractedPalette: [],
+  elements: [
+    {key:'--acc',   name:'اللون الأساسي',  sub:'الساعة والأوقات'},
+    {key:'--acc2',  name:'النص المضيء',    sub:'عنوان الصلاة القادمة'},
+    {key:'--acc3',  name:'لون داكن',       sub:'خلفية الأزرار'},
+    {key:'--txt3',  name:'نص رئيسي فاتح',  sub:'التواريخ والعناوين'},
+    {key:'--txt',   name:'نص عادي',        sub:'أسماء الصلوات'},
+    {key:'--txt2',  name:'نص خافت',        sub:'التسميات الصغيرة'},
+    {key:'--cbr',   name:'حدود الكروت',   sub:'إطارات البطاقات'},
+    {key:'--glow',  name:'الإضاءة',        sub:'التوهج خلف العناصر'},
+  ]
+};
+
+function openColorEditor(){
+  if(!CE.extractedPalette||CE.extractedPalette.length===0){
+    alert('ارفع صورة أولاً لاستخراج الألوان');return;
+  }
+  buildEditorUI();
+  document.getElementById('colorEditorOv').style.opacity='1';
+  document.getElementById('colorEditorOv').style.pointerEvents='all';
+  document.getElementById('colorEditorPanel').className='open';
+  closeTh();
+}
+function closeColorEditor(){
+  document.getElementById('colorEditorOv').style.opacity='0';
+  document.getElementById('colorEditorOv').style.pointerEvents='none';
+  document.getElementById('colorEditorPanel').className='';
+}
+
+function buildEditorUI(){
+  /* Element grid */
+  var grid=document.getElementById('elGrid');
+  grid.innerHTML='';
+  for(var i=0;i<CE.elements.length;i++){
+    var el=CE.elements[i];
+    var curColor=getComputedStyle(document.documentElement).getPropertyValue(el.key).trim()||'#888';
+    var btn=document.createElement('div');
+    btn.className='el-btn'+(CE.active===el.key?' active':'');
+    btn.id='el-btn-'+i;
+    (function(elKey,elIdx,col){
+      btn.onclick=function(){selectElement(elKey,elIdx,col);};
+    })(el.key,i,curColor);
+    btn.innerHTML='<div class="el-preview" id="elPrev-'+i+'" style="background:'+curColor+'"></div>'
+      +'<div><div class="el-name">'+el.name+'</div><div class="el-cur">'+el.sub+'</div></div>';
+    grid.appendChild(btn);
+  }
+
+  /* Palette row */
+  var row=document.getElementById('palRow');
+  row.innerHTML='';
+  for(var i=0;i<CE.extractedPalette.length;i++){
+    var c=CE.extractedPalette[i];
+    var hex=rgbToHex(c.r,c.g,c.b);
+    var sw=document.createElement('div');
+    sw.className='pal-swatch';
+    sw.style.background=hex;
+    sw.title=hex;
+    (function(h){sw.onclick=function(){pickPaletteColor(h);};})(hex);
+    row.appendChild(sw);
+  }
+}
+
+function selectElement(key,idx,currentColor){
+  CE.active=key;
+  /* Highlight active button */
+  var btns=document.querySelectorAll('.el-btn');
+  for(var i=0;i<btns.length;i++)btns[i].className='el-btn';
+  document.getElementById('el-btn-'+idx).className='el-btn active';
+  /* Set current color in sliders */
+  pickPaletteColor(currentColor.indexOf('rgba')>=0||currentColor.indexOf('rgb(')>=0
+    ? rgbaToHex(currentColor) : currentColor);
+}
+
+function rgbaToHex(rgba){
+  /* Parse rgb/rgba string to hex */
+  var m=rgba.match(/[\d.]+/g);
+  if(!m||m.length<3)return '#888888';
+  return rgbToHex(+m[0]|0,+m[1]|0,+m[2]|0);
+}
+
+function pickPaletteColor(hex){
+  CE.currentHex=hex;
+  /* Convert to HSL and update sliders */
+  var rgb=hexToRgb(hex);
+  if(!rgb)return;
+  var hsl=rgbToHsl(rgb.r,rgb.g,rgb.b);
+  document.getElementById('hslH').value=Math.round(hsl.h);
+  document.getElementById('hslS').value=Math.round(hsl.s);
+  document.getElementById('hslL').value=Math.round(hsl.l);
+  document.getElementById('hslHV').textContent=Math.round(hsl.h);
+  document.getElementById('hslSV').textContent=Math.round(hsl.s);
+  document.getElementById('hslLV').textContent=Math.round(hsl.l);
+  updatePreviewBar(hex);
+  /* Mark chosen swatch */
+  var swatches=document.querySelectorAll('.pal-swatch');
+  for(var i=0;i<swatches.length;i++){
+    swatches[i].className='pal-swatch'+(swatches[i].style.background===hex||swatches[i].title===hex?' chosen':'');
+  }
+  /* Update slider backgrounds */
+  updateSliderBg();
+}
+
+function hexToRgb(hex){
+  var r=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return r?{r:parseInt(r[1],16),g:parseInt(r[2],16),b:parseInt(r[3],16)}:null;
+}
+
+function updateHsl(){
+  var h=+document.getElementById('hslH').value;
+  var s=+document.getElementById('hslS').value;
+  var l=+document.getElementById('hslL').value;
+  document.getElementById('hslHV').textContent=h;
+  document.getElementById('hslSV').textContent=s;
+  document.getElementById('hslLV').textContent=l;
+  CE.currentHex=hslToHex(h,s,l);
+  updatePreviewBar(CE.currentHex);
+  updateSliderBg();
+  /* Clear chosen swatch */
+  var swatches=document.querySelectorAll('.pal-swatch');
+  for(var i=0;i<swatches.length;i++)swatches[i].className='pal-swatch';
+}
+
+function updateSliderBg(){
+  var h=+document.getElementById('hslH').value;
+  var s=+document.getElementById('hslS').value;
+  var l=+document.getElementById('hslL').value;
+  /* Hue gradient */
+  document.getElementById('hslH').style.background=
+    'linear-gradient(to right,hsl(0,'+s+'%,'+l+'%),hsl(60,'+s+'%,'+l+'%),hsl(120,'+s+'%,'+l+'%),hsl(180,'+s+'%,'+l+'%),hsl(240,'+s+'%,'+l+'%),hsl(300,'+s+'%,'+l+'%),hsl(360,'+s+'%,'+l+'%))';
+  /* Saturation gradient */
+  document.getElementById('hslS').style.background=
+    'linear-gradient(to right,hsl('+h+',0%,'+l+'%),hsl('+h+',100%,'+l+'%))';
+  /* Lightness gradient */
+  document.getElementById('hslL').style.background=
+    'linear-gradient(to right,hsl('+h+','+s+'%,10%),hsl('+h+','+s+'%,50%),hsl('+h+','+s+'%,95%))';
+  /* Thumb colors */
+  document.getElementById('hslH').style.setProperty('--thumb','hsl('+h+','+s+'%,'+l+'%)');
+  document.getElementById('hslS').style.setProperty('--thumb','hsl('+h+','+s+'%,'+l+'%)');
+  document.getElementById('hslL').style.setProperty('--thumb','hsl('+h+','+s+'%,'+l+'%)');
+}
+
+function updatePreviewBar(hex){
+  var bar=document.getElementById('cePreviewBar');
+  bar.style.background=hex;
+  /* Determine text color */
+  var rgb=hexToRgb(hex);
+  var br=rgb?brightness(rgb.r,rgb.g,rgb.b):128;
+  var lbl=document.getElementById('cePreviewLbl');
+  lbl.style.color=br>128?'rgba(0,0,0,.7)':'rgba(255,255,255,.85)';
+  /* Show element name */
+  if(CE.active){
+    for(var i=0;i<CE.elements.length;i++){
+      if(CE.elements[i].key===CE.active){lbl.textContent=CE.elements[i].name+' — '+hex;break;}
+    }
+  } else {
+    lbl.textContent=hex;
+  }
+}
+
+function applySelectedColor(){
+  if(!CE.active){alert('اختر عنصراً أولاً');return;}
+  var hex=CE.currentHex;
+  var rgb=hexToRgb(hex)||{r:201,g:168,b:76};
+  /* Special handling for glow and cbr — need rgba */
+  if(CE.active==='--glow'){
+    document.documentElement.style.setProperty('--glow','rgba('+rgb.r+','+rgb.g+','+rgb.b+',.35)');
+  } else if(CE.active==='--cbr'){
+    document.documentElement.style.setProperty('--cbr','rgba('+rgb.r+','+rgb.g+','+rgb.b+',.18)');
+    document.documentElement.style.setProperty('--cbr2','rgba('+rgb.r+','+rgb.g+','+rgb.b+',.5)');
+  } else {
+    document.documentElement.style.setProperty(CE.active, hex);
+  }
+  /* Update element preview dot */
+  for(var i=0;i<CE.elements.length;i++){
+    if(CE.elements[i].key===CE.active){
+      var prev=document.getElementById('elPrev-'+i);
+      if(prev)prev.style.background=hex;
+      break;
+    }
+  }
+  /* Flash confirm */
+  var btn=document.querySelector('.el-btn.active');
+  if(btn){
+    btn.style.borderColor='#fff';
+    setTimeout(function(){if(btn)btn.style.borderColor='';},600);
+  }
+  save();
+}
+function extractColors(dataUrl,callback){
+  try{
+    var canvas=document.getElementById('analyzeCanvas');
+    var ctx=canvas.getContext('2d');
+    var img=new Image();
+    img.onload=function(){
+      /* Scale down for speed */
+      var W=80,H=80;
+      canvas.width=W;canvas.height=H;
+      ctx.drawImage(img,0,0,W,H);
+      var data=ctx.getImageData(0,0,W,H).data;
+      var buckets={};
+      /* Quantize colors into 32-step buckets */
+      for(var i=0;i<data.length;i+=4){
+        var r=Math.floor(data[i]/32)*32;
+        var g=Math.floor(data[i+1]/32)*32;
+        var b=Math.floor(data[i+2]/32)*32;
+        var a=data[i+3];
+        if(a<100)continue;
+        var key=r+','+g+','+b;
+        buckets[key]=(buckets[key]||0)+1;
+      }
+      /* Sort by frequency */
+      var sorted=[];
+      for(var k in buckets)sorted.push({r:+k.split(',')[0],g:+k.split(',')[1],b:+k.split(',')[2],n:buckets[k]});
+      sorted.sort(function(a,b){return b.n-a.n;});
+      /* Pick diverse top colors */
+      var palette=[];
+      for(var i=0;i<sorted.length&&palette.length<8;i++){
+        var c=sorted[i];
+        var diverse=true;
+        for(var j=0;j<palette.length;j++){
+          var p=palette[j];
+          var dist=Math.sqrt((c.r-p.r)*(c.r-p.r)+(c.g-p.g)*(c.g-p.g)+(c.b-p.b)*(c.b-p.b));
+          if(dist<60){diverse=false;break;}
+        }
+        if(diverse)palette.push(c);
+      }
+      /* Show palette swatches */
+      var swatchEl=document.getElementById('upPalette');
+      swatchEl.innerHTML='';
+      for(var i=0;i<palette.length;i++){
+        var sw=document.createElement('div');
+        sw.style.cssText='flex:1;background:rgb('+palette[i].r+','+palette[i].g+','+palette[i].b+')';
+        swatchEl.appendChild(sw);
+      }
+      callback(palette);
+    };
+    img.onerror=function(){callback([]);};
+    img.src=dataUrl;
+  }catch(ex){callback([]);}
+}
+
+/* ══ RGB helpers ══ */
+function rgbToHex(r,g,b){
+  return '#'+('0'+r.toString(16)).slice(-2)+('0'+g.toString(16)).slice(-2)+('0'+b.toString(16)).slice(-2);
+}
+function rgbToHsl(r,g,b){
+  r/=255;g/=255;b/=255;
+  var max=Math.max(r,g,b),min=Math.min(r,g,b),h,s,l=(max+min)/2;
+  if(max===min){h=s=0;}else{
+    var d=max-min;s=l>0.5?d/(2-max-min):d/(max+min);
+    switch(max){case r:h=(g-b)/d+(g<b?6:0);break;case g:h=(b-r)/d+2;break;default:h=(r-g)/d+4;}
+    h/=6;
+  }
+  return{h:h*360,s:s*100,l:l*100};
+}
+function hslToHex(h,s,l){
+  h/=360;s/=100;l/=100;
+  var r,g,b;
+  if(s===0){r=g=b=l;}else{
+    var q=l<0.5?l*(1+s):l+s-l*s,p=2*l-q;
+    r=hue2rgb(p,q,h+1/3);g=hue2rgb(p,q,h);b=hue2rgb(p,q,h-1/3);
+  }
+  return rgbToHex(Math.round(r*255),Math.round(g*255),Math.round(b*255));
+}
+function hue2rgb(p,q,t){if(t<0)t+=1;if(t>1)t-=1;if(t<1/6)return p+(q-p)*6*t;if(t<1/2)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p;}
+function brightness(r,g,b){return 0.299*r+0.587*g+0.114*b;}
+
+/* ══ SMART AUTO THEME ══ */
+function applyImageTheme(dataUrl,palette){
+  if(!palette||palette.length===0){
+    /* No palette extracted — just set the image */
+    var bgImg=document.getElementById('bgImg');
+    bgImg.style.backgroundImage='url('+dataUrl+')';
+    bgImg.className='on';
+    document.getElementById('bgGrad').style.background='rgba(0,0,0,.45)';
+    closeTh();
+    return;
+  }
+
+  /* Sort palette by brightness */
+  palette.sort(function(a,b){return brightness(a.r,a.g,a.b)-brightness(b.r,b.g,b.b);});
+
+  /* Find dominant dark, mid, and bright colors */
+  var darkC  = palette[0]                          || {r:10,g:8,b:5};
+  var midC   = palette[Math.floor(palette.length/2)]|| {r:80,g:70,b:40};
+  var brightC= palette[palette.length-1]            || {r:220,g:200,b:140};
+
+  /* Analyze overall tone */
+  var avgR=0,avgG=0,avgB=0;
+  for(var i=0;i<palette.length;i++){avgR+=palette[i].r;avgG+=palette[i].g;avgB+=palette[i].b;}
+  avgR=Math.floor(avgR/palette.length);avgG=Math.floor(avgG/palette.length);avgB=Math.floor(avgB/palette.length);
+  var avgBright=brightness(avgR,avgG,avgB);
+  var avgHsl=rgbToHsl(avgR,avgG,avgB);
+  var isLight=avgBright>140;
+  var isWarm=avgHsl.h<60||avgHsl.h>300;
+  var isCool=avgHsl.h>170&&avgHsl.h<270;
+  var isGreen=avgHsl.h>80&&avgHsl.h<160;
+
+  /* Build accent color from brightest saturated color */
+  var bestAcc={r:200,g:168,b:76,s:0};
+  for(var i=0;i<palette.length;i++){
+    var hsl=rgbToHsl(palette[i].r,palette[i].g,palette[i].b);
+    if(hsl.s>bestAcc.s&&hsl.l>25&&hsl.l<80){bestAcc={r:palette[i].r,g:palette[i].g,b:palette[i].b,s:hsl.s};}
+  }
+  var accHsl=rgbToHsl(bestAcc.r,bestAcc.g,bestAcc.b);
+
+  /* Generate harmonious accent palette from accent hue */
+  var acc  =hslToHex(accHsl.h, Math.max(50,accHsl.s), Math.min(70,Math.max(45,accHsl.l)));
+  var acc2 =hslToHex(accHsl.h, Math.max(40,accHsl.s-10), Math.min(85,accHsl.l+15));
+  var acc3 =hslToHex(accHsl.h, Math.max(40,accHsl.s-5),  Math.max(25,accHsl.l-20));
+  var glow ='rgba('+bestAcc.r+','+bestAcc.g+','+bestAcc.b+',.35)';
+
+  /* Text colors derived from accent hue */
+  if(isLight){
+    var txt ='#3A3020';
+    var txt2='#7A6840';
+    var txt3='#1A1008';
+  }else{
+    var txtHsl={h:accHsl.h,s:Math.max(20,accHsl.s-30),l:70};
+    var txt3Hsl={h:accHsl.h,s:Math.max(25,accHsl.s-20),l:90};
+    var txt2Hsl={h:accHsl.h,s:Math.max(10,accHsl.s-50),l:42};
+    var txt =hslToHex(txtHsl.h,txtHsl.s,txtHsl.l);
+    var txt2=hslToHex(txt2Hsl.h,txt2Hsl.s,txt2Hsl.l);
+    var txt3=hslToHex(txt3Hsl.h,txt3Hsl.s,txt3Hsl.l);
+  }
+
+  /* Card background from darkest color */
+  var dr=darkC.r,dg=darkC.g,db=darkC.b;
+  /* Keep cards slightly tinted with image color */
+  var cardR=Math.min(255,Math.floor(dr*0.7+avgR*0.3));
+  var cardG=Math.min(255,Math.floor(dg*0.7+avgG*0.3));
+  var cardB=Math.min(255,Math.floor(db*0.7+avgB*0.3));
+  var alpha=(1-Math.min(98,CFG.opacity)/100).toFixed(2);
+  var card='rgba('+cardR+','+cardG+','+cardB+','+alpha+')';
+  var cbr='rgba('+bestAcc.r+','+bestAcc.g+','+bestAcc.b+',.18)';
+  var cbr2='rgba('+bestAcc.r+','+bestAcc.g+','+bestAcc.b+',.5)';
+
+  /* Apply all CSS variables */
+  var R=document.documentElement.style;
+  R.setProperty('--acc',  acc);
+  R.setProperty('--acc2', acc2);
+  R.setProperty('--acc3', acc3);
+  R.setProperty('--txt',  txt);
+  R.setProperty('--txt2', txt2);
+  R.setProperty('--txt3', txt3);
+  R.setProperty('--glow', glow);
+  R.setProperty('--card', card);
+  R.setProperty('--cbr',  cbr);
+  R.setProperty('--cbr2', cbr2);
+
+  /* Background overlay: dark tint to keep text readable */
+  var bgImg=document.getElementById('bgImg');
+  bgImg.style.backgroundImage='url('+dataUrl+')';
+  bgImg.className='on';
+  document.getElementById('bgBase').style.background='rgba('+dr+','+dg+','+db+',.2)';
+
+  /* Overlay: dark + slight image tint */
+  var ovAlpha=isLight?0.55:0.45;
+  document.getElementById('bgGrad').style.background=
+    'linear-gradient(to bottom,rgba('+dr+','+dg+','+db+','+ovAlpha+')0%,rgba('+
+    Math.floor(dr*.8)+','+Math.floor(dg*.8)+','+Math.floor(db*.8)+','+ovAlpha+')100%)';
+
+  /* Stars: show if image is dark */
+  document.getElementById('stars').className=(!isLight)?'on':'';
+
+  /* Store extracted palette for editor */
+  CE.extractedPalette=palette;
+
+  /* Show edit colors button */
+  var editBtn=document.getElementById('editColorsBtn');
+  if(editBtn)editBtn.style.display='block';
+
+  /* Store custom theme data */
+  CFG.theme='custom';
+  CFG.customColors={acc,acc2,acc3,txt,txt2,txt3,glow,card,cbr,cbr2,isLight};
+  save();
+
+  /* Update upTitle */
+  document.getElementById('upTitle').textContent='&#x2713; تم تطبيق الألوان تلقائياً';
+  closeTh();
+}
+
+/* ══ PRAYER CALC ══ */
+var DEG=Math.PI/180;
+function calcPT(date,lat,lng,method,madhab,dst){
+  var jd=toJD(date),eq=sunEq(jd),decl=eq.decl,eqt=eq.eqt;
+  var tz=-(new Date().getTimezoneOffset())/60;
+  var dstAdj=dst||0;
+  var noon=12-lng/15-eqt+tz+dstAdj;
+  function a2t(ang,after){
+    var v=Math.acos((-Math.sin(ang*DEG)-Math.sin(decl)*Math.sin(lat*DEG))/(Math.cos(decl)*Math.cos(lat*DEG)))/DEG;
+    return after?noon+v/15:noon-v/15;
+  }
+  var A={MWL:{f:18,i:17},ISNA:{f:15,i:15},Egypt:{f:19.5,i:17.5},Makkah:{f:18.5,i:90},Karachi:{f:18,i:18}};
+  var a=A[method]||A.Makkah;
+  var fajr=a2t(a.f,false),sunrise=a2t(.833,false),dhuhr=noon+.033;
+  var x=(madhab==='Hanafi'?2:1)+Math.tan(Math.abs(lat-decl)*DEG);
+  var asr=noon+Math.atan(1/x)/DEG/15;
+  var sunset=a2t(.833,true),maghrib=sunset;
+  var isha=method==='Makkah'?sunset+1.5:a2t(a.i,true);
+  function fmt(h){h=((h%24)+24)%24;return{h:Math.floor(h),m:Math.round((h%1)*60)};}
+  return{fajr:fmt(fajr),sunrise:fmt(sunrise),dhuhr:fmt(dhuhr),asr:fmt(asr),maghrib:fmt(maghrib),isha:fmt(isha)};
+}
+function toJD(d){var y=d.getFullYear(),m=d.getMonth()+1,day=d.getDate();if(m<=2){y--;m+=12;}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+day+B-1524.5;}
+function sunEq(jd){var n=jd-2451545,L=(280.46+.9856474*n)%360,g=(357.528+.9856003*n)*DEG,lam=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*DEG,eps=23.439*DEG,decl=Math.asin(Math.sin(eps)*Math.sin(lam))/DEG,RA=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam))/DEG/15,eqt=L/15-(RA+24)%24;return{decl:decl,eqt:eqt};}
+function recalc(){PT=calcPT(new Date(),CFG.lat,CFG.lng,CFG.method,CFG.madhab,CFG.dst);buildGrid(getActive(nowMin()));drawQibla();}
+
+/* ══ QIBLA ══ */
+function calcQibla(lat,lng){
+  var mL=21.4225*DEG,mN=39.8262*DEG,uL=lat*DEG,uN=lng*DEG;
+  var q=Math.atan2(Math.sin(mN-uN),Math.cos(uL)*Math.tan(mL)-Math.sin(uL)*Math.cos(mN-uN));
+  return((q/DEG)+360)%360;
+}
+function drawQibla(){
+  var ang=calcQibla(CFG.lat,CFG.lng);
+  document.getElementById('qDg').textContent=Math.round(ang)+'°';
+  document.getElementById('qiblV').textContent=Math.round(ang)+'°';
+  var canvas=document.getElementById('qC'),ctx=canvas.getContext('2d'),cx=50,r=46,PI=Math.PI;
+  ctx.clearRect(0,0,100,100);
+  ctx.beginPath();ctx.arc(cx,cx,r,0,PI*2);ctx.fillStyle='#0A0800';ctx.fill();
+  ctx.strokeStyle='rgba(201,168,76,.2)';ctx.lineWidth=1;ctx.stroke();
+  ctx.font='bold 9px Cairo';ctx.fillStyle=document.documentElement.style.getPropertyValue('--acc2')||'#F5DC80';
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('N',cx,cx-r*.6);
+  var qa=ang*PI/180,ax=cx+r*.7*Math.sin(qa),ay=cx-r*.7*Math.cos(qa);
+  ctx.beginPath();ctx.moveTo(cx,cx);ctx.lineTo(ax,ay);
+  ctx.strokeStyle=document.documentElement.style.getPropertyValue('--acc2')||'#F5DC80';
+  ctx.lineWidth=2.5;ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,cx,4,0,PI*2);
+  ctx.fillStyle=document.documentElement.style.getPropertyValue('--acc')||'#C9A84C';ctx.fill();
+}
+
+/* ══ GPS ══ */
+function doGPS(){
+  if(!navigator.geolocation){alert('GPS غير مدعوم');return;}
+  navigator.geolocation.getCurrentPosition(function(p){
+    CFG.lat=Math.round(p.coords.latitude*10000)/10000;
+    CFG.lng=Math.round(p.coords.longitude*10000)/10000;
+    document.getElementById('latIn').value=CFG.lat;
+    document.getElementById('lngIn').value=CFG.lng;
+    /* Try to get city name from coordinates */
+    try{
+      fetch('https://nominatim.openstreetmap.org/reverse?lat='+CFG.lat+'&lon='+CFG.lng+'&format=json&accept-language=ar')
+        .then(function(r){return r.json();})
+        .then(function(data){
+          var city=data.address.city||data.address.town||data.address.village||data.address.county||'';
+          if(city){
+            CFG.city=city;
+            document.getElementById('cIn').value=city;
+            document.getElementById('ctyV').textContent=city;
+          }
+        })
+        .catch(function(){});
+    }catch(e){}
+    recalc();save();
+  },function(){});
+}
+
+/* Auto GPS on startup — silent, no alert on failure */
+function autoGPS(){
+  if(!navigator.geolocation)return;
+  navigator.geolocation.getCurrentPosition(
+    function(p){
+      var newLat=Math.round(p.coords.latitude*10000)/10000;
+      var newLng=Math.round(p.coords.longitude*10000)/10000;
+      /* Only update if moved more than 0.01 degree (~1km) */
+      var moved=Math.abs(newLat-CFG.lat)>0.01||Math.abs(newLng-CFG.lng)>0.01;
+      if(moved){
+        CFG.lat=newLat;
+        CFG.lng=newLng;
+        document.getElementById('latIn').value=CFG.lat;
+        document.getElementById('lngIn').value=CFG.lng;
+        /* Get city name silently */
+        try{
+          fetch('https://nominatim.openstreetmap.org/reverse?lat='+CFG.lat+'&lon='+CFG.lng+'&format=json&accept-language=ar')
+            .then(function(r){return r.json();})
+            .then(function(data){
+              var city=data.address.city||data.address.town||data.address.village||data.address.county||'';
+              if(city){
+                CFG.city=city;
+                document.getElementById('cIn').value=city;
+                document.getElementById('ctyV').textContent=city;
+              }
+            })
+            .catch(function(){});
+        }catch(e){}
+        recalc();
+        save();
+      }
+    },
+    function(){/* silent fail — use saved location */},
+    {timeout:8000, maximumAge:300000} /* cache for 5 min */
+  );
+}
+
+/* ══ DATES ══ */
+function setDates(){
+  var now=new Date();
+  try{
+    var fmt=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    var p=fmt.formatToParts(now);
+    var get=function(tp){for(var i=0;i<p.length;i++){if(p[i].type===tp)return p[i].value;}return '';};
+    document.getElementById('hijriD').textContent=get('weekday')+' — '+get('day')+' '+get('month')+' '+get('year')+' هـ';
+    document.getElementById('hV').textContent=get('day')+' '+get('month');
+  }catch(e){
+    document.getElementById('hijriD').textContent='الأحد — 14 ذو الحجة 1447 هـ';
+    document.getElementById('hV').textContent='14 ذو الحجة';
+  }
+  document.getElementById('gregD').textContent=now.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})+' م';
+}
+
+/* ══ SPECIAL DAYS ══ */
+var SD=[{m:1,d:1,i:'🌙',t:'رأس السنة الهجرية',s:'عام هجري جديد مبارك'},{m:1,d:10,i:'🤲',t:'يوم عاشوراء',s:'اليوم العاشر من المحرم'},{m:3,d:12,i:'💚',t:'المولد النبوي الشريف',s:'ذكرى مولد النبي ﷺ'},{m:9,d:1,i:'🌙',t:'بداية رمضان المبارك',s:'رمضان كريم'},{m:9,d:27,i:'⭐',t:'ليلة القدر',s:'خير من ألف شهر'},{m:10,d:1,i:'🎉',t:'عيد الفطر المبارك',s:'تقبّل الله منا ومنكم'},{m:12,d:9,i:'🤲',t:'يوم عرفة',s:'أفضل أيام الدنيا'},{m:12,d:10,i:'🎊',t:'عيد الأضحى المبارك',s:'أيام التشريق'}];
+function checkSD(){
+  try{
+    var now=new Date();
+    var p=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'numeric'}).formatToParts(now);
+    var hd=0,hm=0;
+    for(var i=0;i<p.length;i++){if(p[i].type==='day')hd=+p[i].value;if(p[i].type==='month')hm=+p[i].value;}
+    for(var i=0;i<SD.length;i++){
+      if(SD[i].d===hd&&SD[i].m===hm){
+        document.getElementById('calIc').textContent=SD[i].i;
+        document.getElementById('calTt').textContent=SD[i].t;
+        document.getElementById('calSb').textContent=SD[i].s;
+        document.getElementById('calBnr').style.display='flex';break;
+      }
+    }
+  }catch(e){}
+}
+
+/* ══ MOON ══ */
+function getMoonAge(date){
+  var SYNODIC=29.53058770576;
+  var knownNew=new Date(Date.UTC(2000,0,6,18,14,0));
+  var diff=(date-knownNew)/(1000*60*60*24);
+  var age=((diff%SYNODIC)+SYNODIC)%SYNODIC;
+  var phase=age/SYNODIC;
+  var illum=(1-Math.cos(phase*2*Math.PI))/2;
+  var names=[
+    {max:.033,n:'🌑 محاق'},{max:.133,n:'🌒 هلال متصاعد'},{max:.283,n:'🌓 تربيع أول'},
+    {max:.483,n:'🌔 أحدب متصاعد'},{max:.517,n:'🌕 بدر'},{max:.717,n:'🌖 أحدب متناقص'},
+    {max:.742,n:'🌗 تربيع أخير'},{max:.967,n:'🌘 هلال متناقص'},{max:1.00,n:'🌑 محاق'},
+  ];
+  var phaseName=names[names.length-1].n;
+  for(var i=0;i<names.length;i++){if(phase<=names[i].max){phaseName=names[i].n;break;}}
+  return {age:age,phase:phase,illum:illum,phaseName:phaseName};
+}
+
+function paintMoon(canvas,date,large){
+  try{
+    var d=getMoonAge(date||new Date());
+    var phase=d.phase,illum=d.illum;
+    var ctx=canvas.getContext('2d');
+    if(!ctx)return d;
+    var W=canvas.width,R=W/2-(large?2:1),cx=W/2,cy=W/2,PI=Math.PI;
+    ctx.clearRect(0,0,W,W);
+    ctx.save();
+    ctx.beginPath();ctx.arc(cx,cy,R,0,PI*2);ctx.clip();
+    ctx.fillStyle='#000';ctx.fillRect(0,0,W,W);
+
+    /* BASE SURFACE — medium grey, NOT too bright */
+    var base=ctx.createRadialGradient(cx+R*.18,cy-R*.22,R*.03,cx,cy,R);
+    base.addColorStop(0,   '#C8C8C8');
+    base.addColorStop(0.25,'#B0B0B0');
+    base.addColorStop(0.50,'#888888');
+    base.addColorStop(0.72,'#585858');
+    base.addColorStop(0.88,'#303030');
+    base.addColorStop(1,   '#0E0E0E');
+    ctx.fillStyle=base;ctx.fillRect(0,0,W,W);
+
+    /* LIMB DARKENING */
+    var limb=ctx.createRadialGradient(cx,cy,R*.42,cx,cy,R);
+    limb.addColorStop(0,  'rgba(0,0,0,0)');
+    limb.addColorStop(0.6,'rgba(0,0,0,.12)');
+    limb.addColorStop(0.85,'rgba(0,0,0,.38)');
+    limb.addColorStop(1,  'rgba(0,0,0,.62)');
+    ctx.fillStyle=limb;ctx.fillRect(0,0,W,W);
+
+    if(large){
+      /* MARIA — strong dark patches */
+      var maria=[
+        {x:-.22,y:-.02,rx:.34,ry:.46,a:10,o:.70},
+        {x:-.09,y:-.32,rx:.24,ry:.22,a:4, o:.72},
+        {x:.14, y:-.28,rx:.17,ry:.16,a:-5,o:.68},
+        {x:.13, y:-.07,rx:.22,ry:.17,a:9, o:.65},
+        {x:.26, y:.12, rx:.16,ry:.14,a:8, o:.62},
+        {x:.32, y:-.22,rx:.11,ry:.10,a:0, o:.75},
+        {x:-.03,y:.24, rx:.19,ry:.15,a:5, o:.60},
+        {x:-.25,y:.30, rx:.13,ry:.11,a:-4,o:.65},
+        {x:-.06,y:-.47,rx:.28,ry:.08,a:2, o:.58},
+        {x:.23, y:.30, rx:.11,ry:.10,a:5, o:.60},
+        {x:.04, y:-.18,rx:.08,ry:.07,a:0, o:.55},
+      ];
+      for(var i=0;i<maria.length;i++){
+        var m=maria[i];
+        ctx.save();
+        ctx.translate(cx+m.x*R,cy+m.y*R);
+        ctx.rotate(m.a*PI/180);
+        ctx.scale(1,m.ry/m.rx);
+        var mg=ctx.createRadialGradient(0,0,0,0,0,m.rx*R);
+        mg.addColorStop(0,   'rgba(10,10,10,'+m.o+')');
+        mg.addColorStop(0.45,'rgba(12,12,12,'+(m.o*.80)+')');
+        mg.addColorStop(0.72,'rgba(14,14,14,'+(m.o*.45)+')');
+        mg.addColorStop(0.90,'rgba(14,14,14,'+(m.o*.15)+')');
+        mg.addColorStop(1,   'rgba(14,14,14,0)');
+        ctx.beginPath();ctx.arc(0,0,m.rx*R,0,PI*2);
+        ctx.fillStyle=mg;ctx.fill();
+        ctx.restore();
+      }
+      /* CRATERS */
+      var craters=[
+        {x:.05, y:.42, r:.052,b:true},
+        {x:-.14,y:.08, r:.046,b:true},
+        {x:-.26,y:.06, r:.028,b:true},
+        {x:-.37,y:-.08,r:.026,b:true},
+        {x:-.13,y:-.42,r:.040,b:false},
+        {x:-.44,y:.05, r:.032,b:false},
+        {x:-.05,y:.52, r:.052,b:false},
+        {x:.38, y:.14, r:.028,b:true},
+        {x:-.34,y:.36, r:.036,b:false},
+        {x:.20, y:.46, r:.018,b:false},
+        {x:-.18,y:.52, r:.020,b:false},
+        {x:.44, y:-.10,r:.016,b:true},
+        {x:.08, y:-.50,r:.014,b:false},
+        {x:-.44,y:-.22,r:.018,b:false},
+        {x:.30, y:.36, r:.016,b:false},
+        {x:-.28,y:.22, r:.024,b:false},
+      ];
+      for(var i=0;i<craters.length;i++){
+        var c=craters[i];
+        var px=cx+c.x*R,py=cy+c.y*R,cr2=c.r*R;
+        var shOp1=c.b?0.18:0.30;
+        var shOp2=c.b?0.08:0.14;
+        var sh=ctx.createRadialGradient(px+cr2*.2,py+cr2*.3,0,px,py,cr2*1.4);
+        sh.addColorStop(0,'rgba(5,5,5,'+shOp1+')');
+        sh.addColorStop(0.7,'rgba(5,5,5,'+shOp2+')');
+        sh.addColorStop(1,'rgba(5,5,5,0)');
+        ctx.beginPath();ctx.arc(px,py,cr2*1.4,0,PI*2);ctx.fillStyle=sh;ctx.fill();
+        var fl=ctx.createRadialGradient(px,py,0,px,py,cr2*.85);
+        if(c.b){
+          fl.addColorStop(0,'rgba(205,202,190,.55)');
+          fl.addColorStop(0.55,'rgba(185,182,170,.22)');
+          fl.addColorStop(1,'rgba(185,182,170,0)');
+        }else{
+          fl.addColorStop(0,'rgba(8,8,8,.62)');
+          fl.addColorStop(0.55,'rgba(10,10,10,.28)');
+          fl.addColorStop(1,'rgba(10,10,10,0)');
+        }
+        ctx.beginPath();ctx.arc(px,py,cr2*.85,0,PI*2);ctx.fillStyle=fl;ctx.fill();
+        ctx.beginPath();ctx.arc(px,py,cr2,0,PI*2);
+        if(c.b){ctx.strokeStyle='rgba(225,222,208,.58)';ctx.lineWidth=cr2*.28;}
+        else{ctx.strokeStyle='rgba(135,133,122,.30)';ctx.lineWidth=cr2*.18;}
+        ctx.stroke();
+      }
+      /* TYCHO RAYS */
+      var tx=cx+.05*R,ty=cy+.42*R;
+      for(var i=0;i<18;i++){
+        var ang=i*PI/9+0.12;
+        var len=R*(.28+Math.sin(i*1.8)*.14);
+        var gr=ctx.createLinearGradient(tx,ty,tx+Math.cos(ang)*len,ty+Math.sin(ang)*len);
+        gr.addColorStop(0,'rgba(215,212,198,.20)');
+        gr.addColorStop(0.45,'rgba(215,212,198,.07)');
+        gr.addColorStop(1,'rgba(215,212,198,0)');
+        ctx.beginPath();ctx.moveTo(tx,ty);
+        ctx.lineTo(tx+Math.cos(ang)*len,ty+Math.sin(ang)*len);
+        ctx.strokeStyle=gr;ctx.lineWidth=1.8;ctx.stroke();
+      }
+      /* HIGHLANDS */
+      var hg=ctx.createRadialGradient(cx+.02*R,cy+.38*R,0,cx+.02*R,cy+.38*R,R*.52);
+      hg.addColorStop(0,'rgba(185,183,170,.14)');
+      hg.addColorStop(1,'rgba(185,183,170,0)');
+      ctx.fillStyle=hg;ctx.fillRect(0,0,W,W);
+    }else{
+      var s=ctx.createRadialGradient(cx-R*.18,cy,0,cx-R*.18,cy,R*.62);
+      s.addColorStop(0,'rgba(10,10,10,.65)');
+      s.addColorStop(0.5,'rgba(10,10,10,.38)');
+      s.addColorStop(1,'rgba(10,10,10,0)');
+      ctx.fillStyle=s;ctx.fillRect(0,0,W,W);
+      ctx.beginPath();ctx.arc(cx+R*.30,cy-R*.22,R*.09,0,PI*2);
+      ctx.fillStyle='rgba(10,10,10,.60)';ctx.fill();
+    }
+
+    /* TERMINATOR — wide soft gradient */
+    if(illum<0.998){
+      var termA=Math.abs(Math.cos(phase*PI))*R;
+      ctx.save();ctx.beginPath();
+      if(phase<0.5){
+        ctx.arc(cx,cy,R,PI/2,-PI/2,false);
+        if(phase<0.25){ctx.ellipse(cx,cy,termA,R,0,-PI/2,PI/2,true);}
+        else{ctx.ellipse(cx,cy,termA,R,0,-PI/2,PI/2,false);}
+      }else{
+        ctx.arc(cx,cy,R,-PI/2,PI/2,false);
+        if(phase<0.75){ctx.ellipse(cx,cy,termA,R,0,PI/2,-PI/2,true);}
+        else{ctx.ellipse(cx,cy,termA,R,0,PI/2,-PI/2,false);}
+      }
+      ctx.closePath();
+      var ds=phase<0.5?-1:1;
+      var shg=ctx.createLinearGradient(cx-ds*termA,cy,cx+ds*R,cy);
+      shg.addColorStop(0,   'rgba(0,0,0,0)');
+      shg.addColorStop(0.04,'rgba(0,0,0,.25)');
+      shg.addColorStop(0.12,'rgba(0,0,0,.72)');
+      shg.addColorStop(0.22,'rgba(0,0,0,.94)');
+      shg.addColorStop(1,   'rgba(0,0,0,.98)');
+      ctx.fillStyle=shg;ctx.fill();
+      ctx.restore();
+      if(illum<0.03){
+        ctx.beginPath();ctx.arc(cx,cy,R,0,PI*2);
+        ctx.fillStyle='rgba(0,0,0,.97)';ctx.fill();
+      }
+    }
+    ctx.restore();
+    ctx.beginPath();ctx.arc(cx,cy,R,0,PI*2);
+    ctx.strokeStyle=large?'rgba(110,115,125,.38)':'rgba(90,95,105,.28)';
+    ctx.lineWidth=large?1.5:.6;ctx.stroke();
+    if(large&&illum>0.005&&illum<0.22){
+      ctx.save();
+      ctx.beginPath();ctx.arc(cx,cy,R,0,PI*2);ctx.clip();
+      var esX=phase<0.5?cx-R*.40:cx+R*.40;
+      var esG=ctx.createRadialGradient(esX,cy,0,esX,cy,R*.78);
+      var eA=0.048*(1-illum*4.5);
+      esG.addColorStop(0,'rgba(75,95,125,'+eA+')');
+      esG.addColorStop(1,'rgba(75,95,125,0)');
+      ctx.fillStyle=esG;ctx.fillRect(0,0,W,W);
+      ctx.restore();
+    }
+    return d;
+  }catch(e){return {age:0,phase:0,illum:0,phaseName:'بدر'};}
+}
+
+
+function buildMainMoon(){
+  var d=getMoonAge(new Date());
+  var phase=d.phase, illum=d.illum;
+  var ageD=Math.floor(d.age), ageH=Math.floor((d.age-ageD)*24);
+  document.getElementById('moonPhaseName').textContent=d.phaseName;
+  document.getElementById('moonAge').textContent='اليوم '+ageD+' من الشهر — '+ageH+' ساعة';
+
+  /* Surface: realistic grey with maria pattern */
+  var surf=document.getElementById('moonSurf');
+  if(!surf)return;
+  surf.style.background=[
+    'radial-gradient(circle at 62% 38%, #D8D8D8 0%, #C0C0C0 18%, #909090 42%, #585858 68%, #282828 88%, #0A0A0A 100%)',
+  ].join(',');
+
+  /* Dark maria overlay using multiple radial gradients */
+  surf.style.backgroundImage=[
+    /* Base surface */
+    'radial-gradient(circle at 62% 38%, #D8D8D8 0%, #C0C0C0 18%, #909090 42%, #585858 68%, #282828 88%, #0A0A0A 100%)',
+    /* Oceanus Procellarum - large left */
+    'radial-gradient(ellipse 34% 46% at 28% 49%, rgba(12,12,12,.72) 0%, rgba(14,14,14,.50) 45%, rgba(14,14,14,0) 100%)',
+    /* Mare Imbrium - upper left */
+    'radial-gradient(ellipse 24% 22% at 41% 19%, rgba(12,12,12,.74) 0%, rgba(14,14,14,.48) 45%, rgba(14,14,14,0) 100%)',
+    /* Mare Serenitatis */
+    'radial-gradient(ellipse 17% 16% at 57% 23%, rgba(12,12,12,.70) 0%, rgba(14,14,14,.45) 45%, rgba(14,14,14,0) 100%)',
+    /* Mare Tranquillitatis */
+    'radial-gradient(ellipse 22% 17% at 56% 43%, rgba(12,12,12,.67) 0%, rgba(14,14,14,.42) 45%, rgba(14,14,14,0) 100%)',
+    /* Mare Crisium - right isolated */
+    'radial-gradient(ellipse 11% 10% at 66% 27%, rgba(10,10,10,.78) 0%, rgba(12,12,12,.50) 45%, rgba(12,12,12,0) 100%)',
+    /* Mare Fecunditatis */
+    'radial-gradient(ellipse 16% 14% at 63% 56%, rgba(12,12,12,.64) 0%, rgba(14,14,14,.38) 45%, rgba(14,14,14,0) 100%)',
+    /* Mare Nubium */
+    'radial-gradient(ellipse 19% 15% at 48% 62%, rgba(12,12,12,.62) 0%, rgba(14,14,14,.36) 45%, rgba(14,14,14,0) 100%)',
+    /* Mare Humorum */
+    'radial-gradient(ellipse 13% 11% at 37% 65%, rgba(12,12,12,.67) 0%, rgba(14,14,14,.40) 45%, rgba(14,14,14,0) 100%)',
+    /* Limb darkening */
+    'radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 48%, rgba(0,0,0,.38) 72%, rgba(0,0,0,.70) 100%)',
+  ].join(',');
+
+  /* Phase shadow */
+  var shad=document.getElementById('moonShad');
+  if(!shad)return;
+
+  if(illum>=0.998){
+    /* Full moon — no shadow */
+    shad.style.background='none';
+    shad.style.display='none';
+  } else {
+    shad.style.display='block';
+    /* Calculate terminator position */
+    /* phase 0=new, 0.5=full, 1=new */
+    /* Waxing (0→0.5): shadow on LEFT, lit on right */
+    /* Waning (0.5→1): shadow on RIGHT, lit on left */
+    var pct=Math.abs(Math.cos(phase*Math.PI));  /* 1=new, 0=full */
+    var softW=22; /* soft edge width in % */
+
+    if(illum<0.03){
+      /* New moon — fully dark */
+      shad.style.background='rgba(0,0,0,.97)';
+    } else if(phase<0.5){
+      /* Waxing: dark left side */
+      var litEdge=Math.round(50-pct*50); /* left edge of lit area */
+      var darkEnd=litEdge+softW;
+      shad.style.background=[
+        'linear-gradient(to right,',
+        'rgba(0,0,0,.97) 0%,',
+        'rgba(0,0,0,.97) '+litEdge+'%,',
+        'rgba(0,0,0,.65) '+(litEdge+softW*.25)+'%,',
+        'rgba(0,0,0,.18) '+(litEdge+softW*.60)+'%,',
+        'rgba(0,0,0,0) '+darkEnd+'%',
+        ')'
+      ].join('');
+    } else {
+      /* Waning: dark right side */
+      var litEdge2=Math.round(50+pct*50);
+      var darkStart=litEdge2-softW;
+      shad.style.background=[
+        'linear-gradient(to left,',
+        'rgba(0,0,0,.97) 0%,',
+        'rgba(0,0,0,.97) '+(100-litEdge2)+'%,',
+        'rgba(0,0,0,.65) '+(100-litEdge2+softW*.25)+'%,',
+        'rgba(0,0,0,.18) '+(100-litEdge2+softW*.60)+'%,',
+        'rgba(0,0,0,0) '+(100-darkStart)+'%',
+        ')'
+      ].join('');
+    }
+  }
+}
+
+function buildPhases(){
+  var knownNew=new Date(Date.UTC(2000,0,6,18,14,0));
+  var curAge=getMoonAge(new Date()).age;
+  var DAYS=[1,4,7,10,14,17,21,25,29];
+  var tr=document.getElementById('phTr');tr.innerHTML='';
+  for(var i=0;i<DAYS.length;i++){
+    var day=DAYS[i];
+    var fakeDate=new Date(+knownNew+(day-1)*86400000);
+    var fd=getMoonAge(fakeDate);
+    var fphase=fd.phase, fillum=fd.illum;
+    var ageDiff=Math.abs(curAge-(day-1));
+    var isCur=ageDiff<1.8||(day===29&&curAge>27);
+
+    var item=document.createElement('div');
+    item.className='phi'+(isCur?' cur':'');
+
+    /* CSS moon mini */
+    var moon=document.createElement('div');
+    moon.style.cssText='width:28px;height:28px;border-radius:50%;overflow:hidden;position:relative;background:#888;flex-shrink:0;';
+    /* surface */
+    var surf=document.createElement('div');
+    surf.style.cssText='position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 60% 35%, #D0D0D0 0%, #A0A0A0 40%, #606060 75%, #181818 100%);';
+    moon.appendChild(surf);
+    /* shadow */
+    var shad=document.createElement('div');
+    shad.style.cssText='position:absolute;inset:0;border-radius:50%;';
+    if(fillum<0.03){
+      shad.style.background='rgba(0,0,0,.97)';
+    } else if(fillum>=0.998){
+      shad.style.background='none';
+    } else {
+      var pct=Math.abs(Math.cos(fphase*Math.PI));
+      if(fphase<0.5){
+        var e=Math.round(50-pct*50);
+        shad.style.background='linear-gradient(to right,rgba(0,0,0,.96) 0%,rgba(0,0,0,.96) '+e+'%,rgba(0,0,0,.5) '+(e+8)+'%,rgba(0,0,0,0) '+(e+16)+'%)';
+      }else{
+        var e2=Math.round(50+pct*50);
+        shad.style.background='linear-gradient(to left,rgba(0,0,0,.96) 0%,rgba(0,0,0,.96) '+(100-e2)+'%,rgba(0,0,0,.5) '+(100-e2+8)+'%,rgba(0,0,0,0) '+(100-e2+16)+'%)';
+      }
+    }
+    moon.appendChild(shad);
+
+    var lbl=document.createElement('div');lbl.className='phd';lbl.textContent=day;
+    item.appendChild(moon);item.appendChild(lbl);tr.appendChild(item);
+  }
+  document.getElementById('dBdg').textContent='اليوم '+Math.min(29,Math.round(curAge+1))+' هجري';
+}
+
+/* ══ PRAYER GRID ══ */
+var PL={
+  fajr:{nm:'الفجر',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4M21 5h-4"/></svg>'},
+  sunrise:{nm:'الشروق',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2M4.93 4.93l1.41 1.41M2 12h2M20 12h2M17.66 6.34l1.41-1.41"/><path d="M3 21h18M7 21a5 5 0 0 1 10 0"/><circle cx="12" cy="12" r="4"/></svg>'},
+  dhuhr:{nm:'الظهر',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>'},
+  asr:{nm:'العصر',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/><path d="M3 17h18"/></svg>'},
+  maghrib:{nm:'المغرب',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M7 21a5 5 0 0 1 10 0"/><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'},
+  isha:{nm:'العشاء',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><circle cx="17" cy="5" r=".8" fill="currentColor" stroke="none"/><circle cx="20" cy="9" r=".6" fill="currentColor" stroke="none"/></svg>'},
+};
+function pad(n){return String(n).padStart(2,'0');}
+function toMin(t){return t.h*60+t.m;}
+function nowMin(){var n=new Date();return n.getHours()*60+n.getMinutes()+n.getSeconds()/60;}
+function getNext(nm){
+  var o=['fajr','dhuhr','asr','maghrib','isha'];
+  for(var i=0;i<o.length;i++){if(PT[o[i]]&&nm<toMin(PT[o[i]]))return{k:o[i],m:toMin(PT[o[i]])};}
+  return PT.fajr?{k:'fajr',m:toMin(PT.fajr)+1440}:{k:'fajr',m:360};
+}
+function getActive(nm){
+  var o=['fajr','sunrise','dhuhr','asr','maghrib','isha'],a=null;
+  for(var i=0;i<o.length;i++){if(PT[o[i]]&&nm>=toMin(PT[o[i]]))a=o[i];}
+  return a;
+}
+function buildGrid(active){
+  var g=document.getElementById('pGrid');g.innerHTML='';if(!PT.fajr)return;
+  var pairs=[['fajr','sunrise'],['dhuhr','asr'],['maghrib','isha']];
+  for(var i=0;i<pairs.length;i++){
+    for(var j=0;j<2;j++){
+      var k=pairs[i][j];
+      var d=document.createElement('div');
+      d.className='pi'+(k===active?' act':'');
+      d.innerHTML='<div class="pi-right"><span class="pi-nm">'+PL[k].nm+'</span><span class="pi-ico">'+PL[k].svg+'</span></div>'
+        +'<span class="pi-tm">'+pad(PT[k].h)+':'+pad(PT[k].m)+'</span>';
+      g.appendChild(d);
+    }
+  }
+}
+
+/* ══ INFO TABS ══ */
+var VRS=[{t:'وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ',s:'سورة البقرة — آية 43'},{t:'إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا',s:'سورة النساء — آية 103'},{t:'حَافِظُوا عَلَى الصَّلَوَاتِ وَالصَّلَاةِ الْوُسْطَىٰ',s:'سورة البقرة — آية 238'},{t:'وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ',s:'سورة البقرة — آية 45'}];
+var HDT=[{t:'"الصَّلواتُ الخمسُ كفَّاراتٌ لما بينهنَّ ما اجتُنِبت الكبائر"',s:'رواه مسلم'},{t:'"أحبُّ الأعمالِ إلى اللهِ الصَّلاةُ على وقتِها"',s:'متفق عليه'},{t:'"مَن صلَّى البَردَينِ دَخَلَ الجنَّةَ"',s:'متفق عليه'},{t:'"الطَّهورُ شطرُ الإيمانِ"',s:'رواه مسلم'}];
+var ADK=[{t:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ — سُبْحَانَ اللَّهِ الْعَظِيمِ',s:'من أحب الكلام إلى الله'},{t:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',s:'كنزٌ من كنوز الجنة'},{t:'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ',s:'الصلاة على النبي ﷺ'},{t:'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ',s:'سيد الاستغفار'}];
+var ASM=[{n:'الرَّحْمَٰنُ',m:'ذو الرحمة الشاملة لجميع الخلق'},{n:'الرَّحِيمُ',m:'دائم الرحمة بعباده المؤمنين'},{n:'الْمَلِكُ',m:'المالك لكل شيء والمتصرف فيه'},{n:'الْقُدُّوسُ',m:'المنزَّه عن كل نقص وعيب'},{n:'الرَّزَّاقُ',m:'يرزق الخلق جميعاً بلا حدود'},{n:'الْغَفَّارُ',m:'كثير المغفرة لذنوب عباده'},{n:'الْفَتَّاحُ',m:'يفتح أبواب الرزق والرحمة'},{n:'الْعَلِيمُ',m:'المحيط علمه بكل شيء'}];
+var iI={verse:0,hadith:0,dhikr:0,asma:0};
+function switchTab(tab,btn){
+  curTab=tab;
+  var tabs=document.querySelectorAll('.itab');
+  for(var i=0;i<tabs.length;i++)tabs[i].className='itab';
+  if(btn)btn.className='itab on';
+  renderInfo();
+}
+function renderInfo(){
+  var m=document.getElementById('iMn'),s=document.getElementById('iSb');
+  if(curTab==='verse'){var v=VRS[iI.verse%VRS.length];m.textContent=v.t;s.textContent=v.s;}
+  else if(curTab==='hadith'){var h=HDT[iI.hadith%HDT.length];m.textContent=h.t;s.textContent=h.s;}
+  else if(curTab==='dhikr'){var d=ADK[iI.dhikr%ADK.length];m.textContent=d.t;s.textContent=d.s;}
+  else{var a=ASM[iI.asma%ASM.length];m.innerHTML='<div class="asma-n">'+a.n+'</div>';s.innerHTML='<div class="asma-m">'+a.m+'</div>';}
+}
+function rotateInfo(){iI.verse++;iI.hadith++;iI.dhikr++;iI.asma++;renderInfo();}
+
+/* ══ ADHAN ══ */
+function playAdhan(){
+  try{
+    var ctx=new(window.AudioContext||window.webkitAudioContext)();
+    var notes=[440,494,523,587,523,494,440];
+    var t=ctx.currentTime;
+    for(var i=0;i<notes.length;i++){
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);
+      o.frequency.value=notes[i];o.type='sine';
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.1);g.gain.linearRampToValueAtTime(0,t+.55);
+      o.start(t);o.stop(t+.6);t+=.5;
+    }
+  }catch(e){}
+}
+function showToast(nm){
+  document.getElementById('atN').textContent=nm;
+  var el=document.getElementById('atst');
+  el.className='show';
+  setTimeout(function(){el.className='';},7000);
+}
+function togAd(){CFG.adhan=!CFG.adhan;document.getElementById('adIc').style.opacity=CFG.adhan?'1':'0.35';save();}
+function toggleFS(){
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen().catch(function(){});
+    document.body.className='fs';
+  }else{
+    document.exitFullscreen().catch(function(){});
+    document.body.className='';
+  }
+}
+
+/* ══ CLOCK ══ */
+function tick(){
+  var now=new Date(),h=now.getHours(),m=now.getMinutes(),s=now.getSeconds();
+  document.getElementById('cH').textContent=pad(h);
+  document.getElementById('cM').textContent=pad(m);
+  document.getElementById('cS').textContent=pad(s);
+  var nm=nowMin();
+  var next=getNext(nm);
+  var active=getActive(nm);
+  var diff=Math.round((next.m-nm)*60);
+  if(diff<0)diff+=86400;
+  var ch=Math.floor(diff/3600),cm=Math.floor((diff%3600)/60),cs=diff%60;
+  document.getElementById('nCd').textContent=pad(ch)+':'+pad(cm)+':'+pad(cs);
+  document.getElementById('nNm').textContent=PL[next.k]?PL[next.k].nm:'—';
+  buildGrid(active);
+  if(CFG.adhan){
+    var keys=['fajr','dhuhr','asr','maghrib','isha'];
+    for(var i=0;i<keys.length;i++){
+      var pk=keys[i];
+      if(!PT[pk])continue;
+      var pm=toMin(PT[pk]);
+      var dk=now.toDateString()+'_'+pk;
+      if(Math.abs(nm*60-pm*60)<5&&!adhanPlayed[dk]){adhanPlayed[dk]=true;playAdhan();showToast(PL[pk].nm);}
+      var pre=+CFG.preAlert;
+      if(pre>0){var pk2='pre_'+now.toDateString()+'_'+pk,dm=pm-nm;if(dm>0&&dm<=pre&&dm>pre-1/60&&!adhanPlayed[pk2]){adhanPlayed[pk2]=true;showToast('قريباً: '+PL[pk].nm);}}
+    }
+  }
+}
+
+/* ══ SETTINGS ══ */
+function openSt(){document.getElementById('stOv').className='ov open';document.getElementById('stPn').className='pan open';}
+function closeSt(){document.getElementById('stOv').className='ov';document.getElementById('stPn').className='pan';}
+function applySt(){
+  CFG.city=document.getElementById('cIn').value||CFG.city;
+  CFG.lat=+document.getElementById('latIn').value||CFG.lat;
+  CFG.lng=+document.getElementById('lngIn').value||CFG.lng;
+  CFG.method=document.getElementById('mthIn').value;
+  CFG.madhab=document.getElementById('madIn').value;
+  CFG.dst=+document.getElementById('dstIn').value;
+  CFG.preAlert=+document.getElementById('preIn').value;
+  CFG.adhan=document.getElementById('adTg').classList.contains('on');
+  document.getElementById('ctyV').textContent=CFG.city;
+  recalc();save();closeSt();
+}
+function openTh(){document.getElementById('thOv').className='ov open';document.getElementById('thPn').className='pan open';}
+function closeTh(){document.getElementById('thOv').className='ov';document.getElementById('thPn').className='pan';}
+
+/* ══ PERSIST ══ */
+function save(){try{localStorage.setItem('ptC',JSON.stringify(CFG));}catch(e){}}
+function load(){try{var s=localStorage.getItem('ptC');if(s)Object.assign(CFG,JSON.parse(s));}catch(e){}}
+
+/* ══ INIT ══ */
+load();
+initDefaultTheme();
+setDates();
+checkSD();
+recalc();
+buildPhases();
+buildMainMoon();
+renderInfo();
+document.getElementById('ctyV').textContent=CFG.city;
+document.getElementById('qiblV').textContent=Math.round(calcQibla(CFG.lat,CFG.lng))+'°';
+document.getElementById('cIn').value=CFG.city;
+document.getElementById('latIn').value=CFG.lat;
+document.getElementById('lngIn').value=CFG.lng;
+document.getElementById('dstIn').value=CFG.dst||0;
+setInterval(rotateInfo,25000);
+tick();
+setInterval(tick,1000);
+/* Auto-detect location on startup */
+autoGPS();
+/* Re-check location every 10 minutes */
+setInterval(autoGPS, 600000);
+</script>
+</body>
+</html>
